@@ -1,0 +1,29 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,PingFang SC,46,&H00C6E9FF,&H000000FF,&H000B120A,&H96000000,0,0,0,0,100,100,1.5,0,1,2.4,1.2,2,140,140,96,1
+Style: Tag,PingFang SC,32,&H0042C2F5,&H000000FF,&H00140D07,&H78000000,0,0,0,0,100,100,2,0,1,1.6,1,7,396,120,116,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.90,0:00:05.60,Sub,,0,0,0,,《荒垒御潮》教学一：筑墙遛兽与拉闸折返。
+Dialogue: 0,0:00:06.70,0:00:13.00,Sub,,0,0,0,,指令盘在左，盘下常驻积分与灵力——随时看得到自己的底气。
+Dialogue: 0,0:00:14.50,0:00:20.90,Sub,,0,0,0,,土灵术筑墙只烧灵力，不花营票：先把正门收成一条窄巷。
+Dialogue: 0,0:00:21.20,0:00:28.20,Sub,,0,0,0,,墙一落，兽群路线当场重算；这条虚线就是它们接下来要跑的路。
+Dialogue: 0,0:00:28.40,0:00:34.50,Sub,,0,0,0,,闸下金环处募一名凡卒卡住窄口，卒后再补一名弓手。
+Dialogue: 0,0:00:34.60,0:00:41.20,Sub,,0,0,0,,石闸能实时开合：开东仓、关西仓，让兽群在长巷里来回折返。
+Dialogue: 0,0:00:41.50,0:00:45.70,Sub,,0,0,0,,两倍速。兽潮一波接一波，撞上窄口。
+Dialogue: 0,0:00:46.60,0:00:54.20,Sub,,0,0,0,,一面受敌只吃 0.75 倍伤害；脚下外圈是血，内圈是淬骨经验。
+Dialogue: 0,0:00:54.40,0:00:59.80,Sub,,0,0,0,,老卒自动破境，积分和灵力条在左栏实时跳动。
+Dialogue: 0,0:01:00.00,0:01:04.30,Sub,,0,0,0,,窄口站住，四潮就这么一波一波退下去。
+Dialogue: 0,0:01:09.60,0:01:14.40,Sub,,0,0,0,,四条目标全部打勾——通窍，教学一过关。
+Dialogue: 0,0:00:14.00,0:00:19.20,Tag,,0,0,0,,一 · 筑墙改道
+Dialogue: 0,0:00:27.80,0:00:33.20,Tag,,0,0,0,,二 · 窄口募兵
+Dialogue: 0,0:00:33.40,0:00:39.20,Tag,,0,0,0,,三 · 拉闸开合
+Dialogue: 0,0:00:41.20,0:00:46.20,Tag,,0,0,0,,四 · 两倍速观潮

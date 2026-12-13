@@ -1,0 +1,296 @@
+{
+  "project": "荒垒御潮 · 十世二刷演武图",
+  "version": "4.0-pixel-pack",
+  "backgrounds": {
+    "title_hall": {
+      "path": "assets/backgrounds/bg_title_hall.png",
+      "width": 2720,
+      "height": 1530
+    },
+    "battlefield_swamp": {
+      "path": "assets/backgrounds/bg_battlefield_swamp.png",
+      "width": 2720,
+      "height": 1530
+    }
+  },
+  "sprite_sheets": {
+    "icons_4x4": {
+      "path": "assets/sheets/sheet_icons_4x4.png",
+      "width": 2048,
+      "height": 2048,
+      "grid": [
+        4,
+        4
+      ]
+    },
+    "units_monsters": {
+      "path": "assets/sheets/sheet_units_monsters.png",
+      "width": 2720,
+      "height": 1530,
+      "rows": [
+        "阴沼凡卒 -> 炼气甲卒 -> 炼体筑基 -> 炼体金丹老将进阶序列",
+        "青翎基础猎户弓手 -> 破风游哨 -> 白发老弓统领进阶序列",
+        "玄机工匠 -> 铁火筒阵兵 -> 重甲炮手进阶序列",
+        "北荒妖兽（腐牙泥狼、铁皮野猪、血瘴毒蟾王、裂城骨猿、裂雾骨鸦）"
+      ]
+    }
+  },
+  "icons": [
+    {
+      "id": "01_earth_wall",
+      "row": 0,
+      "col": 0,
+      "cn": "土灵术·筑土墙",
+      "group": "build",
+      "desc": "消耗灵力零银钱凝聚土墙阻敌改道",
+      "crop_box_2048": [
+        22,
+        25,
+        494,
+        497
+      ],
+      "native_path": "assets/icons/native/01_earth_wall.png",
+      "ui_128_path": "assets/icons/ui_128/01_earth_wall.png"
+    },
+    {
+      "id": "02_sluice_gate",
+      "row": 0,
+      "col": 1,
+      "cn": "活动石闸",
+      "group": "build",
+      "desc": "点击实时开关，配合长巷实现开东仓关西仓遛兽",
+      "crop_box_2048": [
+        532,
+        25,
+        1004,
+        497
+      ],
+      "native_path": "assets/icons/native/02_sluice_gate.png",
+      "ui_128_path": "assets/icons/ui_128/02_sluice_gate.png"
+    },
+    {
+      "id": "03_healing_mist",
+      "row": 0,
+      "col": 2,
+      "cn": "回血雾",
+      "group": "skill",
+      "desc": "范围持续止血缓乏，维系前排老卒存活淬骨",
+      "crop_box_2048": [
+        1043,
+        25,
+        1515,
+        497
+      ],
+      "native_path": "assets/icons/native/03_healing_mist.png",
+      "ui_128_path": "assets/icons/ui_128/03_healing_mist.png"
+    },
+    {
+      "id": "04_corpse_explosion",
+      "row": 0,
+      "col": 3,
+      "cn": "炸死尸",
+      "group": "skill",
+      "desc": "引爆刚死妖兽血气，触发120ms阶梯连锁清场",
+      "crop_box_2048": [
+        1553,
+        25,
+        2025,
+        497
+      ],
+      "native_path": "assets/icons/native/04_corpse_explosion.png",
+      "ui_128_path": "assets/icons/ui_128/04_corpse_explosion.png"
+    },
+    {
+      "id": "05_acid_mud_pot",
+      "row": 1,
+      "col": 0,
+      "cn": "裂甲腐泥罐",
+      "group": "skill",
+      "desc": "泼洒沼蛙酸泥配裂甲蚀骨印，大幅剥除高甲石皮怪护甲",
+      "crop_box_2048": [
+        22,
+        534,
+        494,
+        1006
+      ],
+      "native_path": "assets/icons/native/05_acid_mud_pot.png",
+      "ui_128_path": "assets/icons/ui_128/05_acid_mud_pot.png"
+    },
+    {
+      "id": "06_sonic_disrupt",
+      "row": 1,
+      "col": 1,
+      "cn": "断脉音刺",
+      "group": "skill",
+      "desc": "三厘薄铜片配铁哨，精准打断妖王蓄力大术",
+      "crop_box_2048": [
+        532,
+        534,
+        1004,
+        1006
+      ],
+      "native_path": "assets/icons/native/06_sonic_disrupt.png",
+      "ui_128_path": "assets/icons/ui_128/06_sonic_disrupt.png"
+    },
+    {
+      "id": "07_crossbow_volley",
+      "row": 1,
+      "col": 2,
+      "cn": "仰射床弩",
+      "group": "build",
+      "desc": "专克高空俯冲铁羽风隼与裂雾骨鸦的防空重械",
+      "crop_box_2048": [
+        1043,
+        534,
+        1515,
+        1006
+      ],
+      "native_path": "assets/icons/native/07_crossbow_volley.png",
+      "ui_128_path": "assets/icons/ui_128/07_crossbow_volley.png"
+    },
+    {
+      "id": "08_fire_cannon",
+      "row": 1,
+      "col": 3,
+      "cn": "玄机铁火筒",
+      "group": "unit",
+      "desc": "玄机营专属重火力火油范围轰击",
+      "crop_box_2048": [
+        1553,
+        534,
+        2025,
+        1006
+      ],
+      "native_path": "assets/icons/native/08_fire_cannon.png",
+      "ui_128_path": "assets/icons/ui_128/08_fire_cannon.png"
+    },
+    {
+      "id": "09_realm_scroll",
+      "row": 2,
+      "col": 0,
+      "cn": "筑基/结丹券",
+      "group": "buff",
+      "desc": "限时借境军卷，大幅提升全阵术雾与神识压制",
+      "crop_box_2048": [
+        22,
+        1044,
+        494,
+        1516
+      ],
+      "native_path": "assets/icons/native/09_realm_scroll.png",
+      "ui_128_path": "assets/icons/ui_128/09_realm_scroll.png"
+    },
+    {
+      "id": "10_jade_elixir",
+      "row": 2,
+      "col": 1,
+      "cn": "借婴丹",
+      "group": "buff",
+      "desc": "元婴初期体验丹，高额爆发或终局护阵底牌",
+      "crop_box_2048": [
+        532,
+        1044,
+        1004,
+        1516
+      ],
+      "native_path": "assets/icons/native/10_jade_elixir.png",
+      "ui_128_path": "assets/icons/ui_128/10_jade_elixir.png"
+    },
+    {
+      "id": "11_frost_spear",
+      "row": 2,
+      "col": 2,
+      "cn": "寒锋铁矛",
+      "group": "equip",
+      "desc": "阴沼营神兵，附带寒霜冻土与迟缓效果",
+      "crop_box_2048": [
+        1043,
+        1044,
+        1515,
+        1516
+      ],
+      "native_path": "assets/icons/native/11_frost_spear.png",
+      "ui_128_path": "assets/icons/ui_128/11_frost_spear.png"
+    },
+    {
+      "id": "12_caltrop_trap",
+      "row": 2,
+      "col": 3,
+      "cn": "寸高绊马坎",
+      "group": "skill",
+      "desc": "拆段半发土灵小术，低耗绊摔突进妖兽",
+      "crop_box_2048": [
+        1553,
+        1044,
+        2025,
+        1516
+      ],
+      "native_path": "assets/icons/native/12_caltrop_trap.png",
+      "ui_128_path": "assets/icons/ui_128/12_caltrop_trap.png"
+    },
+    {
+      "id": "13_magnetic_token",
+      "row": 3,
+      "col": 0,
+      "cn": "拾镞引铁扣",
+      "group": "equip",
+      "desc": "磁引拾取阵亡残械包与战地断箭铁料",
+      "crop_box_2048": [
+        22,
+        1555,
+        494,
+        2027
+      ],
+      "native_path": "assets/icons/native/13_magnetic_token.png",
+      "ui_128_path": "assets/icons/ui_128/13_magnetic_token.png"
+    },
+    {
+      "id": "14_stele_shield",
+      "row": 3,
+      "col": 1,
+      "cn": "灵石固壁大罩",
+      "group": "buff",
+      "desc": "抽地脉灵石撑起古碑护罩（全局限2次），反震准四阶凶王",
+      "crop_box_2048": [
+        532,
+        1555,
+        1004,
+        2027
+      ],
+      "native_path": "assets/icons/native/14_stele_shield.png",
+      "ui_128_path": "assets/icons/ui_128/14_stele_shield.png"
+    },
+    {
+      "id": "15_tiger_tally",
+      "row": 3,
+      "col": 2,
+      "cn": "四营虎符勘合",
+      "group": "policy",
+      "desc": "400功勋签署，跨营借调溢价从×4永久降至×2",
+      "crop_box_2048": [
+        1043,
+        1555,
+        1515,
+        2027
+      ],
+      "native_path": "assets/icons/native/15_tiger_tally.png",
+      "ui_128_path": "assets/icons/ui_128/15_tiger_tally.png"
+    },
+    {
+      "id": "16_recycle_furnace",
+      "row": 3,
+      "col": 3,
+      "cn": "折旧石槽",
+      "group": "policy",
+      "desc": "按原价30%回收拆除建筑、淘汰旧械与战场废铁",
+      "crop_box_2048": [
+        1553,
+        1555,
+        2025,
+        2027
+      ],
+      "native_path": "assets/icons/native/16_recycle_furnace.png",
+      "ui_128_path": "assets/icons/ui_128/16_recycle_furnace.png"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+# 体积大的剪辑素材，只在本地保留
+film/source.mp4
+film/mix-norm.wav
+film/voice/
+assets/audio/bgm.wav
+assets/sheets/

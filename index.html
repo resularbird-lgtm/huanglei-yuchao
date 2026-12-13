@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>荒垒御潮 · 十世二刷演武图</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<audio id="bgm" src="assets/audio/bgm.mp3" loop preload="auto"></audio>
+<div id="stage" class="stage">
+
+  <!-- ============ 大厅 ============ -->
+  <section id="screen-title" class="screen active">
+    <div class="title-bg"></div>
+    <div class="title-tint"></div>
+    <div class="title-fog fog-a"></div>
+    <div class="title-fog fog-b"></div>
+    <div class="title-inner">
+      <div class="title-kicker"><span class="seal-mini">演武</span>阴沼荒垒 · 第十世二刷</div>
+      <h1 class="title-main"><span>荒垒</span><span class="gold">御潮</span></h1>
+      <div class="title-sub">十 世 二 刷 演 武 图</div>
+      <div class="title-rule"><i></i><b>◆</b><i></i></div>
+      <p class="title-tag">丹田锁死炼气九层，以弱算强。<br>借土灵术改道，遛兽于回字长巷。</p>
+      <div class="title-actions">
+        <button class="btn btn-primary" id="btn-start" type="button"><span>开 局 演 武</span><em>二十潮 · 正赛</em></button>
+        <button class="btn" id="btn-tutorial" type="button"><span>教 学 一</span><em>筑墙遛兽与拉闸折返</em></button>
+        <button class="btn btn-ghost" id="btn-camps" type="button"><span>四城本命</span><em>选营 · 借调</em></button>
+      </div>
+      <div class="title-foot">
+        <span>接敌面数承伤</span><span>双层环形血条</span><span>功勋升阶淬骨</span><span>单兵双槽配装</span>
+      </div>
+    </div>
+    <div class="title-side">
+      <div class="side-line"></div>
+      <div class="side-note">阴沼营 · 收尸老卒<br>拾镞引铁扣</div>
+    </div>
+  </section>
+
+  <!-- ============ 选营 ============ -->
+  <section id="screen-camp" class="screen">
+    <div class="camp-bg"></div>
+    <div class="camp-panel">
+      <div class="panel-head">
+        <h2>四 城 本 命 大 营</h2>
+        <p>开局择一营为本命，本营特产 1× 原价，其余三城借调 ×4 溢价。局内 400 功勋签虎符勘合，借调降为 ×2。</p>
+      </div>
+      <div class="camp-grid" id="camp-grid"></div>
+      <div class="camp-foot">
+        <button class="btn btn-ghost" id="btn-camp-back" type="button"><span>返 回</span></button>
+        <div class="camp-hint">选定后进入演武场，随时可按 <kbd>Tab</kbd> 查看本营被动</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 战场 ============ -->
+  <section id="screen-battle" class="screen">
+    <canvas id="field" width="1600" height="900"></canvas>
+    <div class="field-frame"></div>
+    <div class="battle-tint"></div>
+
+    <header class="hud-top">
+      <div class="ht-left">
+        <div class="wave-badge"><b id="hud-wave">01</b><small>潮</small></div>
+        <div class="wave-next" id="hud-wave-next">下潮 · 泥狼</div>
+      </div>
+      <div class="stele-hp">
+        <div class="stele-label"><span id="hud-stele-name">灵泉古碑</span><b id="hud-stele-hp">100</b><small>/100</small></div>
+        <div class="stele-bar"><i id="hud-stele-fill" style="width:100%"></i><span class="stele-shield" id="hud-stele-shield"></span></div>
+      </div>
+      <div class="res">
+        <div class="res-item" data-res="ticket"><span class="res-ico ico-ticket"></span><b id="hud-ticket">120</b><small>营票</small></div>
+        <div class="res-item" data-res="merit"><span class="res-ico ico-merit"></span><b id="hud-merit">0</b><small>功勋</small></div>
+        <div class="res-item" data-res="mana"><span class="res-ico ico-mana"></span><b id="hud-mana">100</b><small>灵力</small></div>
+      </div>
+      <div class="ht-right">
+        <div class="tally" id="hud-tally" title="四营虎符勘合"><span>虎符</span><b>未签</b></div>
+        <div class="speed-group" id="hud-speed">
+          <button type="button" data-speed="0">❚❚</button>
+          <button type="button" data-speed="1" class="on">1×</button>
+          <button type="button" data-speed="2">2×</button>
+        </div>
+        <button class="mini-btn" id="btn-auto" type="button" title="自动破境"><span>自动破境</span><b>开</b></button>
+        <button class="mini-btn" id="btn-music" type="button" title="配乐"><span>乐</span><b>开</b></button>
+        <button class="mini-btn" id="btn-mute" type="button" title="音效"><span>音</span><b>开</b></button>
+      </div>
+    </header>
+
+    <aside class="hud-left">
+      <div class="pad-head"><span>指 令 盘</span><em id="pad-camp">阴沼营</em></div>
+      <div class="pad" id="pad"></div>
+
+      <div class="rail-status" id="rail-status">
+        <div class="rs-head">
+          <span class="rs-label">积 分</span>
+          <b class="rs-score" id="rs-score">0</b>
+        </div>
+        <div class="rs-mana">
+          <div class="rs-row"><span>灵力</span><em id="rs-regen">+7/s</em><b id="rs-mana">100</b><small id="rs-mana-max">/100</small></div>
+          <div class="rs-bar"><i id="rs-mana-fill" style="width:100%"></i><span class="rs-shine"></span></div>
+        </div>
+        <div class="rs-sub">
+          <span>营票 <b id="rs-ticket">0</b></span>
+          <span>功勋 <b id="rs-merit">0</b></span>
+          <span>斩妖 <b id="rs-kills">0</b></span>
+        </div>
+      </div>
+
+      <div class="rail-wave">
+        <div class="rw-title">下 潮 预 警</div>
+        <div class="rw-body" id="drawer-forecast">—</div>
+      </div>
+
+      <div class="objective" id="objective">
+        <div class="obj-title">演 武 目 标</div>
+        <ul id="obj-list"></ul>
+      </div>
+
+      <div class="rail-camp">
+        <div class="rc-head"><span>本 命 大 营</span><b id="rc-name">阴沼营</b></div>
+        <ul class="rc-perks" id="rc-perks"></ul>
+      </div>
+
+      <div class="rail-keys">
+        <span><kbd>空格</kbd>暂停</span>
+        <span><kbd>右键</kbd>取消</span>
+        <span><kbd>Tab</kbd>本营</span>
+      </div>
+    </aside>
+
+    <div class="wave-banner" id="wave-banner"></div>
+
+    <aside class="hud-right hidden" id="drawer">
+      <div class="drawer-open" id="drawer-open">
+        <button class="drawer-close" id="btn-drawer-close" type="button">×</button>
+        <div class="d-head">
+          <div class="d-portrait" id="d-portrait"></div>
+          <div class="d-title">
+            <h3 id="d-name">阴沼凡卒</h3>
+            <p id="d-sub">炼气 · 零阶</p>
+          </div>
+        </div>
+        <div class="d-stats" id="d-stats"></div>
+        <div class="d-exp"><span>淬骨经验</span><div class="d-exp-bar"><i id="d-exp-fill"></i></div><b id="d-exp-num">0/100</b></div>
+        <div class="d-sec">
+          <h4>军 械 双 槽</h4>
+          <div class="d-slot" id="slot-weapon" data-slot="weapon"><span class="slot-ico">刃</span><div><b>主武器</b><small>空槽</small></div></div>
+          <div class="d-slot" id="slot-armor" data-slot="armor"><span class="slot-ico">甲</span><div><b>防具</b><small>空槽</small></div></div>
+        </div>
+        <div class="d-sec">
+          <h4>功 勋 升 阶</h4>
+          <div class="d-actions">
+            <button class="d-btn" id="d-upgrade" type="button">升阶 · 60 功勋</button>
+            <button class="d-btn danger" id="d-sell" type="button">遣散 · 回收 30%</button>
+          </div>
+          <div class="d-shop" id="d-shop"></div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="hud-bottom">
+      <div class="tip-scroll" id="tip-scroll">
+        <div class="tip-avatar">陈</div>
+        <div class="tip-body">
+          <div class="tip-name">老陈头 · 演武提点</div>
+          <div class="tip-text" id="tip-text">先以土灵术筑墙，逼兽群绕入回字长巷；再拉石闸开东仓、关西仓，让它来回折返。</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tooltip" class="tooltip hidden"></div>
+    <div id="toast" class="toast"></div>
+    <div id="fade" class="fade"></div>
+
+    <div class="overlay hidden" id="pause-overlay">
+      <div class="pause-card">
+        <h2>演 武 暂 停</h2>
+        <p>兵者，诡道也。先看清兽群的折返路线，再落子。</p>
+        <div class="pause-stats" id="pause-stats"></div>
+        <div class="pause-actions">
+          <button class="btn btn-primary" id="btn-resume" type="button"><span>继 续</span></button>
+          <button class="btn" id="btn-quit" type="button"><span>收 兵</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 结算 ============ -->
+  <section id="screen-result" class="screen">
+    <div class="result-bg"></div>
+    <div class="result-panel">
+      <div class="result-seal" id="result-seal">通窍</div>
+      <h2 id="result-title">古碑矗立</h2>
+      <p id="result-desc">兽潮尽退，演武图成。</p>
+      <div class="result-stats" id="result-stats"></div>
+      <div class="result-actions">
+        <button class="btn btn-primary" id="btn-again" type="button"><span>再 演 一 局</span></button>
+        <button class="btn" id="btn-home" type="button"><span>回 大 厅</span></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="rotate-hint">请横屏查看 · 建议 1600×900 以上窗口</div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/map.js"></script>
+<script src="js/game.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
