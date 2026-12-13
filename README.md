@@ -14,6 +14,9 @@
 
 **直接双击 `index.html`** 即可（`file://` 下所有资源都能加载，脚本刻意没用 ES module）。
 
+**单文件版**：`standalone.html` 把 CSS/JS/图片/音频全部内联成一个 4MB 的 HTML，双击即玩、也可以直接发给别人。
+它由 `python3 tools/build_standalone.py` 生成（改完源码重新跑一遍即可）。
+
 如果浏览器对本地文件限制较严，也可以用任意静态服务器：
 
 ```bash

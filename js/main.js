@@ -18,7 +18,8 @@
         const im = new Image();
         im.onload = () => { Assets.images[name] = im; res(); };
         im.onerror = () => { console.warn('load fail', url); res(); };
-        im.src = url;
+        // 单文件版会把素材以 data URI 注入，见 tools/build_standalone.py
+        im.src = (window.__INLINE_ASSETS && window.__INLINE_ASSETS[name]) || url;
       }));
       add('title_hall', 'assets/bg/title_hall.jpg');
       add('battlefield', 'assets/bg/battlefield.jpg');
